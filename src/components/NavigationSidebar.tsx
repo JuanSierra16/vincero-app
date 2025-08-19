@@ -16,7 +16,7 @@ import {
   Lightbulb,
   Zap,
 } from "lucide-react";
-import vinceroIcon from "@/assets/BRANDING-VINCERO_4-ICONO-BLANCO.png";
+import vinceroIcon from "/public/assets/BRANDING-VINCERO_4-ICONO-BLANCO.png";
 
 interface NavigationSidebarProps {
   activeView: "tree" | "bubble";

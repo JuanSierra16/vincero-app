@@ -50,7 +50,7 @@ const Login = () => {
         {/* Logo */}
         <div className="text-center mb-8">
           <img
-            src="/src/assets/BRANDING-VINCERO_2-LOGO PPAL-BLANCO.png"
+            src="/public/assets/BRANDING-VINCERO_2-LOGO PPAL-BLANCO.png"
             alt="Vincero Logo"
             className="h-16 mx-auto mb-4"
             onError={(e) => {

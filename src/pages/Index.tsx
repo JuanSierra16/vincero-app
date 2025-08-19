@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import NavigationSidebar from "@/components/NavigationSidebar";
+import TopNavbar from "@/components/TopNavbar";
 import CollapsibleFilters from "@/components/CollapsibleFilters";
 import SegmentTreeView from "@/components/SegmentTreeView";
 import SegmentBubbleChart from "@/components/SegmentBubbleChart";
@@ -12,6 +13,7 @@ import IntegrationsView from "@/components/IntegrationsView";
 const Index = () => {
   const [activeView, setActiveView] = useState<"tree" | "bubble">("bubble");
   const [activeSection, setActiveSection] = useState<string>("dashboard");
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   // Función para manejar la selección de vista o sección
   const handleViewSelection = (view: "tree" | "bubble") => {
@@ -21,7 +23,14 @@ const Index = () => {
 
   const handleSectionSelection = (section: string) => {
     setActiveSection(section);
-    // No resetear activeView cuando se cambia la sección
+    // Cerrar sidebar en móvil cuando se selecciona una sección
+    if (window.innerWidth < 1024) {
+      setIsSidebarOpen(false);
+    }
+  };
+
+  const toggleSidebar = () => {
+    setIsSidebarOpen(!isSidebarOpen);
   };
 
   const renderMainContent = () => {
@@ -134,15 +143,28 @@ const Index = () => {
 
   return (
     <div className="min-h-screen flex bg-gradient-dashboard text-white">
+      <TopNavbar
+        isSidebarOpen={isSidebarOpen}
+        onToggleSidebar={toggleSidebar}
+      />
+
       <NavigationSidebar
         activeView={activeView}
         setActiveView={handleViewSelection}
         activeSection={activeSection}
         setActiveSection={handleSectionSelection}
+        isOpen={isSidebarOpen}
+        onToggle={toggleSidebar}
       />
 
-      <div className="flex-1 overflow-hidden">
-        <div className="p-4 lg:p-6 space-y-6">{renderMainContent()}</div>
+      <div
+        className={`flex-1 overflow-hidden transition-all duration-300 ${
+          isSidebarOpen ? "lg:ml-80" : "lg:ml-0"
+        }`}
+      >
+        <div className="p-4 lg:p-6 space-y-6 pt-24 lg:pt-24">
+          {renderMainContent()}
+        </div>
       </div>
     </div>
   );

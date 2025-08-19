@@ -150,7 +150,7 @@ const SegmentBubbleChart = () => {
   ) => {
     setTooltipSegment(segment);
     setTooltipVisible(true);
-    setTooltipPosition({ x: event.clientX, y: event.clientY });
+    setTooltipPosition({ x: event.clientX - 300, y: event.clientY - 100 });
   };
 
   const handleCellMouseLeave = () => {

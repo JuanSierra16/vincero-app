@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Loader2, Eye, EyeOff } from "lucide-react";
+import vinceroIcon from "/public/assets/BRANDING-VINCERO_4-ICONO-BLANCO.png";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -50,7 +51,7 @@ const Login = () => {
         {/* Logo */}
         <div className="text-center mb-8">
           <img
-            src="/public/assets/BRANDING-VINCERO_2-LOGO PPAL-BLANCO.png"
+            src={vinceroIcon}
             alt="Vincero Logo"
             className="h-16 mx-auto mb-4"
             onError={(e) => {
